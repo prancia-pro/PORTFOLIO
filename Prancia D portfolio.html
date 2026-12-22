@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Prancia D portfolio</title>
+<meta name="claude:search" content="Animated deep ocean portfolio for Prancia D, web developer. Shows skills, education and GitHub and LinkedIn links, with a glowing jellyfish mouse pointer and rising bubbles.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;500&display=swap">
+<style>
+/* layout: a dive from surface to sea floor; single dark look */
+:root{color-scheme:dark;--abyss:#031421;--deep:#07293b;--foam:#dff8f4;--mist:#8fb9c2;--glow:#46f0d2;--coral:#ff7eb6;
+--display:'Syne',system-ui,sans-serif;--body:'Outfit',system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(#0b4a63,var(--deep) 30%,var(--abyss) 75%);color:var(--foam);font:300 1.1rem/1.6 var(--body);overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sea{z-index:0}#jelly{z-index:20}
+main{position:relative;z-index:1;max-width:900px;margin:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:5rem}
+h1,h2{font-family:var(--display);line-height:1.05;margin:0 0 1rem}
+h1{font-size:clamp(3rem,15vw,8rem);font-weight:800}
+h1 span{display:inline-block;animation:float 4s ease-in-out infinite;text-shadow:0 0 30px #46f0d288}
+h2{font-size:clamp(1.8rem,6vw,3rem);color:var(--glow)}
+@keyframes float{50%{transform:translateY(-14px);color:var(--glow)}}
+.role{font:500 1.5rem var(--body);color:var(--coral);min-height:2.4rem}
+.btns{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.5rem}
+a{color:var(--foam);text-decoration:none;border:1px solid var(--glow);border-radius:99px;padding:.7rem 1.5rem;transition:.3s}
+a:hover,a:focus-visible{background:var(--glow);color:var(--abyss);box-shadow:0 0 30px var(--glow)}
+.bubbles{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center;margin-top:2rem}
+.bubble{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;font:700 1.4rem var(--display);
+border:1px solid #9ff5e688;background:radial-gradient(circle at 30% 28%,#ffffff55,#46f0d211 40%,#46f0d233);
+animation:float 5s ease-in-out infinite;transition:scale .3s,box-shadow .3s}
+.bubble:nth-child(2){animation-delay:-1s}.bubble:nth-child(3){animation-delay:-2s}.bubble:nth-child(4){animation-delay:-3s}.bubble:nth-child(5){animation-delay:-4s}
+.bubble:hover{scale:1.18;box-shadow:0 0 40px var(--coral)}
+.shell{padding:2rem;background:#0b33454d;border:1px solid #46f0d244;border-radius:40px 8px}
+.muted{color:var(--mist)}
+@media (pointer:fine){body.jellycursor,body.jellycursor a{cursor:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+</style>
+<canvas id="sea" aria-hidden="true"></canvas>
+<canvas id="jelly" aria-hidden="true"></canvas>
+<main>
+<section>
+  <p class="muted">Hello from the deep, I am</p>
+  <h1 aria-label="Prancia D"></h1>
+  <p class="role" id="role">Web Developer</p>
+  <p>I build for the web and I am studying at Hindusthan College of Engineering and Technology.</p>
+  <div class="btns"><a href="#skills">Dive in</a><a href="#contact">Contact me</a></div>
+</section>
+<section id="skills">
+  <h2>Skills in my reef</h2>
+  <div class="bubbles"><div class="bubble">Java</div><div class="bubble">Python</div><div class="bubble">C</div><div class="bubble">C++</div><div class="bubble">HTML</div></div>
+</section>
+<section>
+  <h2>Education</h2>
+  <div class="shell"><strong>Hindusthan College of Engineering and Technology</strong><br><span class="muted">Currently studying</span></div>
+</section>
+<section id="contact">
+  <h2>Send a signal</h2>
+  <p>See my code and connect with me.</p>
+  <div class="btns">
+    <a href="https://github.com/prancia-pro" target="_blank" rel="noopener">GitHub: prancia-pro</a>
+    <a href="https://www.linkedin.com/in/prancia-dharmalingam-196409421" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+</main>
+<script>
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const h=document.querySelector('h1');
+[..."Prancia D"].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c===' '?'\u00a0':c;s.style.animationDelay=i*.15+'s';h.append(s)});
+const sea=document.getElementById('sea'),jc=document.getElementById('jelly'),a=sea.getContext('2d'),j=jc.getContext('2d');
+let W,H;function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;for(const c of[sea,jc]){c.width=W*d;c.height=H*d;c.getContext('2d').setTransform(d,0,0,d,0,0)}}
+size();addEventListener('resize',size);
+const dots=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*3+1,v:Math.random()*.0012+.0003}));
+let mx=innerWidth*.75,my=innerHeight*.3,x=mx,y=my,trail=Array.from({length:18},()=>({x,y}));
+function move(e){mx=e.clientX;my=e.clientY;if(e.pointerType==='mouse'&&!still)document.body.classList.add('jellycursor')}
+addEventListener('pointermove',move);addEventListener('pointerdown',move);
+const rings=[];addEventListener('pointerdown',e=>rings.push({x:e.clientX,y:e.clientY,r:5}));
+function frame(t){
+  a.clearRect(0,0,W,H);
+  for(const p of dots){if(!still){p.y-=p.v;if(p.y<0){p.y=1;p.x=Math.random()}}
+    a.beginPath();a.arc(p.x*W+Math.sin(t/900+p.y*20)*8,p.y*H,p.r,0,7);a.strokeStyle='rgba(159,245,230,.45)';a.stroke()}
+  j.clearRect(0,0,W,H);
+  x+=(mx-x)*(still?1:.25);y+=(my-y)*(still?1:.25);
+  trail.unshift({x,y});trail.pop();
+  j.lineWidth=1.5;j.strokeStyle='rgba(255,126,182,.8)';
+  for(let k=-2;k<=2;k++){j.beginPath();j.moveTo(x+k*5,y+6);
+    trail.forEach((p,i)=>j.lineTo(p.x+k*5+Math.sin(t/150+i*.6+k)*i*.35,p.y+8+i*2.2));j.stroke()}
+  const s=1+Math.sin(t/250)*.1;
+  j.shadowColor='#46f0d2';j.shadowBlur=20;j.fillStyle='rgba(70,240,210,.85)';
+  j.beginPath();j.ellipse(x,y+6,15*s,16/s,0,Math.PI,0);j.quadraticCurveTo(x,y+12,x-15*s,y+6);j.fill();j.shadowBlur=0;
+  j.fillStyle='#fff';j.beginPath();j.arc(x,y,2.5,0,7);j.fill();
+  for(let i=rings.length-1;i>=0;i--){const r=rings[i];r.r+=3;j.beginPath();j.arc(r.x,r.y,r.r,0,7);j.strokeStyle=`rgba(70,240,210,${Math.max(0,1-r.r/80)})`;j.stroke();if(r.r>80)rings.splice(i,1)}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+const roles=['Web Developer','Python Programmer','Java Programmer'];let n=0;
+if(!still)setInterval(()=>document.getElementById('role').textContent=roles[++n%3],2200);
+</script>
+
+</body></html>
